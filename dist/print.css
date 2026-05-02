@@ -1,0 +1,344 @@
+/* Unified print stylesheet for PMS receipts/invoices (80mm thermal printer)
+   This file is served from /print.css and loaded into the iframe used by silentPrint.
+   Keep rules specific and use !important where necessary to override any inline styles.
+   Updated: Ancho completo de 80mm sin espacios laterales
+*/
+
+.printable-ticket {
+  font-family: Arial, sans-serif !important;
+  font-size: 9pt !important;
+  line-height: 1.03 !important;
+  color: #000 !important;
+  /* Centramos el contenido y lo hacemos bastante más angosto que los 80 mm físicos
+     para evitar cortes en impresoras con márgenes no imprimibles (dejamos
+     aproximadamente 5 mm de seguridad a cada lado). */
+  margin: 0 auto !important;
+  padding: 2mm 2mm 2mm 2mm !important;
+  width: 100% !important;
+  max-width: 70mm !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+  display: block !important;
+}
+
+/* ELIMINADO: scaled-print causaba reducción de ancho y espacios laterales
+   Los reportes largos ahora usan compact-print para reducir tamaño de fuente sin escalar
+   Para contenido muy extenso, se permite salto de página en tablas grandes */
+
+/* Permitir saltos de página en tablas muy largas (más de 1 página) */
+.printable-ticket table.allow-page-break {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+.printable-ticket table.allow-page-break tbody tr {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+
+.printable-ticket .logo {
+  display: block !important;
+  margin: 0 auto 8px auto !important;
+  max-width: 120px !important;
+  max-height: 90px !important;
+  object-fit: contain !important;
+  filter: grayscale(100%) contrast(120%) brightness(85%) !important;
+  text-align: center !important;
+}
+
+.printable-ticket .header-title {
+  font-size: 16pt !important;
+  font-weight: 700 !important;
+  margin-bottom: 2px !important;
+  text-align: center !important;
+}
+
+.printable-ticket .header-subtitle {
+  font-size: 9pt !important;
+  text-align: center !important;
+}
+
+.printable-ticket .document-title {
+  font-size: 12pt !important;
+  font-weight: 700 !important;
+  margin: 6px 0 !important;
+  text-align: center !important;
+}
+
+/* Compact variant for modules that need smaller typography (cash closing, payroll) */
+.printable-ticket.compact-print {
+  line-height: 1.05 !important;
+}
+
+.printable-ticket.compact-print p,
+.printable-ticket.compact-print td,
+.printable-ticket.compact-print th {
+  font-size: 7pt !important;
+  line-height: 1.0 !important;
+}
+
+.printable-ticket.compact-print table {
+  margin: 2px auto !important;
+}
+
+.printable-ticket.compact-print th,
+.printable-ticket.compact-print td {
+  padding: 0.5px 1px !important;
+}
+
+.printable-ticket.compact-print .header-title {
+  font-size: 11pt !important;
+}
+
+.printable-ticket.compact-print .document-title {
+  font-size: 9pt !important;
+}
+
+.printable-ticket.compact-print .grand-total {
+  font-size: 10pt !important;
+}
+
+.printable-ticket.compact-print .total-row {
+  font-size: 8pt !important;
+}
+
+.printable-ticket.compact-print .muted-note {
+  font-size: 6pt !important;
+  line-height: 1.0 !important;
+}
+
+.printable-ticket hr {
+  border: none !important;
+  border-top: 1px solid #ddd !important;
+  margin: 3px 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.printable-ticket p,
+.printable-ticket h1,
+.printable-ticket h2,
+.printable-ticket h3,
+.printable-ticket div {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.03 !important;
+}
+
+.printable-ticket .info-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 2px 0 !important;
+  padding: 0 !important;
+  font-size: 7pt !important;
+  box-sizing: border-box !important;
+}
+
+.printable-ticket .info-section p {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  font-size: 7pt !important;
+  text-align: left !important;
+  margin: 1px 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.printable-ticket .info-section p strong {
+  flex: 0 0 auto !important;
+  text-align: left !important;
+  max-width: 40% !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  hyphens: auto !important;
+  font-size: 7pt !important;
+  white-space: normal !important;
+  padding-right: 3px !important;
+}
+
+.printable-ticket .info-section p span,
+.printable-ticket .info-section p span:last-child {
+  flex: 1 1 auto !important;
+  text-align: right !important;
+  margin-left: 3px !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  hyphens: auto !important;
+  max-width: 57% !important;
+  font-size: 7pt !important;
+  white-space: normal !important;
+}
+
+.printable-ticket .subtotal { font-weight: 400 !important; font-size: 10pt !important; }
+.printable-ticket .total, .printable-ticket .grand-total { font-weight: 800 !important; font-size: 12pt !important; }
+
+.printable-ticket table {
+  display: table !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 3px auto !important;
+  table-layout: fixed !important;
+}
+
+.printable-ticket table.info-table td:first-child,
+.printable-ticket table.info-table th:first-child {
+  text-align: left !important;
+  padding-right: 4px !important;
+  vertical-align: top !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.printable-ticket table.info-table td:last-child,
+.printable-ticket table.info-table th:last-child {
+  text-align: right !important;
+  vertical-align: top !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.printable-ticket tr.total-row td:last-child {
+  font-weight: 800 !important;
+  font-size: 12pt !important;
+}
+
+.printable-ticket tr.subtotal-row td:last-child {
+  font-weight: 600 !important;
+  font-size: 10pt !important;
+}
+
+.printable-ticket th {
+  font-size: 8pt !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  padding: 1px 2px !important;
+  border-bottom: 1px solid #eee !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.printable-ticket td {
+  font-size: 8pt !important;
+  padding: 1px 2px !important;
+  text-align: center !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.printable-ticket .text-right { text-align: right !important; }
+
+.total-section {
+  margin-top: 2px !important;
+  text-align: center !important;
+}
+
+.total-section p {
+  display: block !important;
+  font-size: 11pt !important;
+  font-weight: 700 !important;
+  margin: 1px 0 !important;
+}
+
+.grand-total { font-size: 14pt !important; font-weight: 800 !important; display:block !important; text-align:center !important; }
+
+.footer-text { font-size: 7pt !important; margin-top: 4px !important; text-align: center; }
+
+/* Small helpers for comandas */
+.comanda-print-style .document-title { font-size: 16pt !important; }
+.comanda-print-style .comanda-item { font-size: 14pt !important; font-weight: 700 !important; text-align: left !important; margin: 2px 0 !important; }
+
+/* Página de 80mm (impresoras térmicas 80mm con rollo continuo) */
+@page { 
+  size: 80mm auto; 
+  margin: 0; 
+}
+
+/* Regla específica para tarjeta de registro (más espacio) */
+@page checkin {
+  size: 80mm auto;
+  margin: 0;
+}
+
+/* Evitar saltos de página dentro de elementos importantes */
+.printable-ticket .info-section,
+.printable-ticket .total-section,
+.printable-ticket .signature-block,
+.printable-ticket .copy-label {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+/* Tablas pequeñas evitan saltos, pero tablas grandes pueden romper */
+.printable-ticket table {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+/* Evitar romper filas individuales de tabla */
+.printable-ticket table tr {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+/* Permitir saltos de página después de secciones completas */
+.printable-ticket hr {
+  page-break-after: auto !important;
+  break-after: auto !important;
+}
+
+/* Secciones de cierre de caja pueden romper si son muy largas */
+.printable-ticket.compact-print .info-section {
+  page-break-inside: auto !important;
+  break-inside: auto !important;
+}
+
+html, body {
+  margin: 0 !important;
+  /* Reservamos 5 mm de cada lado para evitar cortes y
+     centramos el contenido real de ~70 mm. */
+  padding: 0 5mm !important;
+  width: 80mm !important;
+  max-width: 80mm !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+
+* {
+  box-sizing: border-box !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Helper utility classes used by preview generators and legacy templates */
+.font-bold { font-weight: 700 !important; }
+.text-right { text-align: right !important; }
+.label { font-weight: 600 !important; text-align: left !important; }
+.value { text-align: right !important; }
+
+/* No-charges placeholder (used in printable previews and templates) */
+.no-charges { text-align: center !important; padding: 10px 0 !important; font-size: 9pt !important; }
+
+/* Muted small note used in cash closing when no items exist */
+.muted-note { font-size: 8pt !important; color: #555 !important; margin: 4px 0 !important; }
+
+/* Notes block preserves whitespace and aligns left for readability */
+.notes { white-space: pre-wrap !important; text-align: left !important; font-size: 9pt !important; margin-top: 4px !important; }
+
+/* Helpers also useful inside the print iframe */
+.signature-block { margin-top: 60px !important; margin-bottom: 20px !important; text-align: center !important; }
+.signature-block .signature-line { margin-bottom: 60px !important; }
+.signature-block p { text-align: center !important; display: block !important; }
+.full-width { max-width: 100% !important; }
+.dashed-hr { border: none !important; border-top: 1px dashed #aaa !important; margin: 6px 0 !important; }
+
+/* Tarjeta de Registro de Alojamiento - ajustes específicos */
+.printable-ticket .tra-label { font-size: 9pt !important; text-align: right !important; margin: 2px 0 !important; font-weight: 700 !important; }
+.printable-ticket .legal-note { font-size: 7pt !important; text-align: center !important; margin: 2px 0 4px 0 !important; }
+.printable-ticket .copy-label { font-size: 8pt !important; text-align: center !important; margin: 6px 0 4px 0 !important; }
+
